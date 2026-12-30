@@ -7,6 +7,8 @@ def lesson(grade, title, lines):
     qs = []
     for ln in lines:
         p = ln.split('|')
+        figkey = ''
+        if p[-1].startswith('~'): figkey = p.pop()[1:]
         if p[0] == 'S':
             assert len(p) == 7, (grade, title, ln)
             q, right, wrong, exp = p[1], p[2], p[3:6], p[6]
@@ -14,11 +16,11 @@ def lesson(grade, title, lines):
             opts = [right] + wrong
             rng.shuffle(opts)
             hint = ' '.join('(%s)%s' % (k, v) for k, v in zip('ABCD', opts))
-            qs.append(['選擇', q, hint, 'ABCD'[opts.index(right)], exp, short, ''])
+            qs.append(['選擇', q, hint, 'ABCD'[opts.index(right)], exp, short, ''] + ([figkey] if figkey else []))
         elif p[0] == 'T':
             assert len(p) == 4 and p[2] in ('O', 'X'), (grade, title, ln)
             ans = 'A' if p[2] == 'O' else 'B'
-            qs.append(['選擇', '【是非題】' + p[1], '(A)○ 正確 (B)✗ 錯誤', ans, p[3], short, ''])
+            qs.append(['選擇', '【是非題】' + p[1], '(A)○ 正確 (B)✗ 錯誤', ans, p[3], short, ''] + ([figkey] if figkey else []))
         else:
             raise SystemExit('bad line: ' + ln)
     assert len(qs) == 10 and sum(1 for x in qs if x[1].startswith('【是非')) == 4, (grade, title, len(qs))

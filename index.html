@@ -209,6 +209,7 @@
 </div>
 
 <script src="questions.js"></script>
+<script src="figures.js"></script>
 <script src="roster.js"></script>
 <script>
 (function () {
@@ -394,6 +395,7 @@
     return svg(w * c + 4, h * c + 4, g);
   }
   function figureFor(it) {
+    if (it.raw && it.raw[7] && window.SHFIG && window.SHFIG[it.raw[7]]) { const d = document.createElement('div'); d.className = 'fig'; d.innerHTML = window.SHFIG[it.raw[7]](); return d; }
     const t = it.q, U = (unit && unit.unit) || it.unitName || '', out = [];
     const ck = parseClock(t); if (ck) out.push(clockSVG(ck.longPos, ck.shortPos));
     const gr = t.match(/長\s*(\d+)\s*格\s*[、，,]?\s*寬\s*(\d+)\s*格/);

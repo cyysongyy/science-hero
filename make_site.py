@@ -25,6 +25,10 @@ sub(r'<div class="teacher-bar">', '<div class="teacher-bar"><div class="grp"><a 
 sub(r'<script src="zhuyin\.js"></script>\n', '')
 sub(r"https://cyysongyy\.github\.io/chinese-hero/", URL)
 sub(r'📖 ✏️ 📝', '🔬 🌱 🧪')
+
+# 題目插圖：題庫第 8 欄 = 圖名，由 figures.js 的 window.SHFIG 產生 SVG
+sub(r'<script src="questions\.js"></script>', '<script src="questions.js"></script>\n<script src="figures.js"></script>')
+sub(r"  function figureFor\(it\) \{\n", "  function figureFor(it) {\n    if (it.raw && it.raw[7] && window.SHFIG && window.SHFIG[it.raw[7]]) { const d = document.createElement('div'); d.className = 'fig'; d.innerHTML = window.SHFIG[it.raw[7]](); return d; }\n")
 # 年級下拉：只列三～六年級；一、二年級的班級不自動帶入
 sub(r"CN\.forEach\(\(c, i\) => \$\('s-grade'\)\.append\(el\('option', \{ value: String\(i \+ 1\) \}, c \+ '年級'\)\)\);",
     "CN.forEach((c, i) => { if (i >= 2) $('s-grade').append(el('option', { value: String(i + 1) }, c + '年級')); });")
